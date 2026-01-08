@@ -24,22 +24,27 @@ int main(){
         
        
         vector<string> parsedin;
+        int check;
         
-        takeinput(parsedin);
+        check=takeinput(parsedin);
+        if(check){
+            cout<<"Invalid Input"<<endl;
+            continue;
+        }
         if(parsedin[0]=="close"&&parsedin.size()==1){
             break;
 
         }
-        else{
+       /* else{
             execute(parsedin);
-        }
+        }*/
 
         
-        /*for(int i=0;i<parsedin.size();i++){
+        for(int i=0;i<parsedin.size();i++){
             cout<<parsedin[i]<<' ';
 
         }
-        cout<<endl;*/
+        cout<<endl;
 
     }
 }
