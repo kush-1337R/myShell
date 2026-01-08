@@ -1,28 +1,45 @@
 #include<iostream>
 #include<string>
 #include<vector>
-#include"inputParser.h"
-//#include<execute.h>
+#include"exec.h"
+#include"promptmsg.h"
+#include"input.h"
+
 
 
 
 
 int main(){
     while(true){
-        cout<<"*>";
+        cout<<usernm();
+        cout<<'@';
+        hostnm();
+        cout<<":[";
+        cwd();
+        cout<<"]";
+
+        cout<<"!) ";
 
 
         
        
         vector<string> parsedin;
-        int count=0;
-        count=takeinput(parsedin);
         
-        for(int i=0;i<count;i++){
+        takeinput(parsedin);
+        if(parsedin[0]=="close"&&parsedin.size()==1){
+            break;
+
+        }
+        else{
+            execute(parsedin);
+        }
+
+        
+        /*for(int i=0;i<parsedin.size();i++){
             cout<<parsedin[i]<<' ';
 
         }
-        cout<<endl;
+        cout<<endl;*/
 
     }
 }

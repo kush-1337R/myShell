@@ -9,6 +9,7 @@
 				"-fdiagnostics-color=always",
 				"-g",
 				"${workspaceFolder}/*.cpp", // Changed this line to use a wildcard
+				"${workspaceFolder}/commands/*.cpp",
 				"-o",
 				"${workspaceFolder}/myProgram" // Changed output path/name
 			],

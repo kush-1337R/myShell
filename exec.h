@@ -1,4 +1,6 @@
+#pragma once
 #include<string>
 #include<vector>
 using namespace std;
-int takeinput(vector<string> &sp);
+
+void execute(vector<string> input);
