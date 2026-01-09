@@ -2,3 +2,6 @@
 using namespace std;
 
 void changePath(string enteredPath);
+void inputredirection( vector<string> &in);
+void outputredirection(vector<string> &in);
+void fappend(vector<string> &in);

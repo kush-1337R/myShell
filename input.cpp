@@ -11,7 +11,7 @@ int takeinput(vector<string> &sp){
    bool single_quote=false, double_quote=false;
    
    getline(cin,input);
-   char delims[]={'>','<','~',' ','\'','\"'};
+   char delims[]={'>','<','~',' ','\'','\"','|'};
    int l=input.length();
    for(int i=0;i<l;i++){
       char c=input[i];

@@ -35,16 +35,16 @@ int main(){
             break;
 
         }
-       /* else{
+        else{
             execute(parsedin);
-        }*/
+        }
 
         
-        for(int i=0;i<parsedin.size();i++){
+       /* for(int i=0;i<parsedin.size();i++){
             cout<<parsedin[i]<<' ';
 
         }
-        cout<<endl;
+        cout<<endl;*/
 
     }
 }
