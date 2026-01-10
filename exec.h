@@ -3,4 +3,4 @@
 #include<vector>
 using namespace std;
 
-void execute(vector<string> input);
+void execute(vector<vector<string>> input);

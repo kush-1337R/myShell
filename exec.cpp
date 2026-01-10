@@ -1,53 +1,51 @@
 #include<unistd.h>
 #include<sys/wait.h>
-#include<string>
+
 #include<algorithm>
 #include"exec.h"
 #include"commands.h"
 #include "promptmsg.h"
-
+#include"globals.h"
 #include<iostream>
 void pipe_call(vector<string> &input);
 void executecmd(vector<string> &input);
+void cd_cmd(vector<string> cd_input);
+void shis(vector<string> shis_input);
+void history_cmd(vector<string> history_input);
+void check_cmds(vector<string> check_input);
+vector<string> built_in_cmds={"cd","shis","history"};
 
-void execute(vector<string> input){
 
-   if(input.size()==0) return;
+void execute(vector<vector<string>> cmds){
    
-   else if(find(input.begin(),input.end(),"|")!=input.end()){
+   if(cmds.size()==0) return;
+   vector<string>input;
+   for(int cmd_num=0;cmd_num<cmds.size();cmd_num++){
+      input=cmds[cmd_num];
+   
+  // if(find(input.begin(),input.end(),"|")!=input.end()){
          pipe_call(input);
          
+      // }
+    /*   if (find(built_in_cmds.begin(),built_in_cmds.end(),input[0])!=built_in_cmds.end()){
+         check_cmds(input);
         }
-   else if(input[0]=="cd"){
-      if(input.size()==1){
-         
-         changePath(userdir());
-
-
-      }
-      else{
-        
-         changePath(input[1]);
-
-
-      }
-   }
+   
    else{
        pid_t pid;
    pid=fork();
    if(pid!=-1){
       if(pid==0){
+          
       executecmd(input);}
       int exitstatus;
          waitpid(pid,&exitstatus,0);}
    else perror("error creating child process");
 
-   
+   cout<<endl;
   
 
-
-
-}}
+}*/}}
 
 
 void pipe_call(vector<string> &input){
@@ -74,20 +72,9 @@ void pipe_call(vector<string> &input){
       else{
          cmd.assign(input.begin(),input.end());
       }
-    if(cmd[0]=="cd"){
-      if(cmd.size()==1){
-         
-         changePath(userdir());
-
-
-      }
-      else{
-        
-         changePath(cmd[1]);
-
-
-      }
-   }
+     if (find(built_in_cmds.begin(),built_in_cmds.end(),input[0])!=built_in_cmds.end()){
+         check_cmds(input);
+        }
    else{
 
       pids[j]=fork();
@@ -141,6 +128,7 @@ for(int i=0;i<j;i++){
 }
 
 void executecmd(vector<string> &input){
+   signal(SIGINT, SIG_DFL);
     
   
       
@@ -248,11 +236,52 @@ void executecmd(vector<string> &input){
 
 
    }
-   
+void check_cmds(vector<string> check_input){
+   if(check_input[0]=="cd"){
+      cd_cmd(check_input);
+   }
+   else if(check_input[0]=="shis"){
+       shis(check_input);
+     }
+   else if (check_input[0]=="history"){
+      history_cmd(check_input);
       
-   
+   }
+}
+
+
+   void cd_cmd(vector<string> cd_input){
+   if(cd_input.size()==1){
+         
+         changePath(userdir());
+
+
+      }
+      else{
+        
+         changePath(cd_input[1]);
+
+
+      }
+   }
 
 
 
+void shis(vector<string> shis_input){
+    if(shis_input.size()==1){
+         
+      string userinput=cselect();
+      
+      uin=userinput;
+   }
+}
 
+void history_cmd(vector<string> history_input){
+   if (history_input.size()==1){
+         vector<string> cmd_history=show_hist();
 
+         for (int i=0;i<cmd_history.size();i++){
+            cout<<cmd_history[i]<<endl;
+         }
+      }
+}

@@ -1,4 +1,6 @@
 using namespace std;
 #include<vector>
 #include<string>
-int takeinput(vector<string> &sp);
+
+int takeinput(vector<vector<string>> &sp);
+void cur();

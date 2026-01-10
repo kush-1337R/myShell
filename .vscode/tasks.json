@@ -10,8 +10,13 @@
 				"-g",
 				"${workspaceFolder}/*.cpp", // Changed this line to use a wildcard
 				"${workspaceFolder}/commands/*.cpp",
+				//"${workspaceFolder}*",
+
 				"-o",
-				"${workspaceFolder}/myProgram" // Changed output path/name
+				"${workspaceFolder}/myShell", // Changed output path/name
+				  
+
+
 			],
 			"options": {
 				"cwd": "${fileDirname}"
