@@ -26,8 +26,14 @@ int main(){
        
         vector<vector<string>> parsedin;
         int check;
+if(uin.substr(0,11)=="suggested: "){
+    
+    cout<<"\033[32m"<<"suggested: "<<"\033[0m"<<uin.substr(11)<<flush;
+    uin=uin.substr(11);
+   
+}
+   else cout<<uin<<flush;
 
-    cout<<uin<<flush;
 
     enableRaw();
 

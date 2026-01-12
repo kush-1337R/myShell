@@ -9,6 +9,8 @@
 #include<poll.h>
 #include"commands.h"
 #include"systate.h"
+#include<regex>
+#include<filesystem>
 using namespace std;
 void writehis(string in){
    ofstream hfout("/home/kushagra-gupta/Documents/projects/kln/.myshell_history",ios::app|ios::out);
@@ -16,7 +18,7 @@ void writehis(string in){
    hfout.close();
 }
 void write_u_his(vector<string> his){
-   ofstream fout("/home/kushagra-gupta/Documents/projects/kln/.myshell_history",ios::app|ios::out);
+   ofstream fout("/home/kushagra-gupta/Documents/projects/kln/.myshell_user_history",ios::app|ios::out);
    for ( int i =0 ; i < his.size();i++){
       fout<<his[i]+'\n';
 
@@ -145,16 +147,20 @@ return 0;
 
 
 void cur(){
-   int width;
-   int line_no=0;
+   regex dir_pattern(R"(((~|\/|\.\/|\.\.\/)|([\w\.-]+\/))+[\w\.-]*)"); 
+   smatch dir_match;
+   int prev_dir_end;
+
    vector<string> cmds_history=show_hist();
    cmds_history.push_back("");
    int hist_point=cmds_history.size()-1;
     char buf;
-int cur_pos=uin.length();
+   int cur_pos=uin.length();
     while(read(STDIN_FILENO,&buf,1)){
-      width=get_term_width();
-            if(buf==27){
+    
+     
+
+       if(buf==27){
                  char s[3];
                  char next_char;
                 pollfd watch1,watch2;
@@ -228,7 +234,7 @@ int cur_pos=uin.length();
                 }
                 break;
             case '3':
-            if(read(STDIN_FILENO,&s[2],1)=='~'){
+            if(read(STDIN_FILENO,&s[2],1)&&s[2]=='~'){
                 uin.erase(cur_pos,1);
                 cout<<"\033[s"<<flush;
                 cout<<uin.substr(cur_pos)+" "<<flush;
@@ -285,6 +291,52 @@ int cur_pos=uin.length();
                 
                 
             }
+       if (regex_search(uin,dir_match,dir_pattern)){
+          auto begin = std::sregex_iterator(uin.begin(), uin.end(), dir_pattern);
+    auto end = std::sregex_iterator();
+     for (std::sregex_iterator i = begin; i != end; ++i) {
+        std::smatch match = *i;
+         
+        string  path=match.str();
+        int dir_pos=uin.find(path);
+        
+        cout<<"\033["+to_string(uin.length()-dir_pos)<<"D"<<flush;
+
+         if(filesystem::exists(path)){
+            cout<<"\033[32m";
+            cout<<path;
+            cout<<"\033[0m";
+
+
+
+
+
+
+
+         }
+         else {
+               cout<<"\033[31m";
+               cout<<path;
+               cout<<"\033[0m";
+
+
+
+         }
+         if(dir_pos+path.length()<=uin.length()){
+            cout<<uin.substr(dir_pos+path.length())<<flush;
+
+
+         }
+         
+         
+         
+         cur_pos=uin.length();
+        
+
+      }
+
+      }
+
             
 
         

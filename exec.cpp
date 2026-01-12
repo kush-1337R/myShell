@@ -1,6 +1,6 @@
 #include<unistd.h>
 #include<sys/wait.h>
-
+#include<filesystem>
 #include<algorithm>
 #include"exec.h"
 #include"commands.h"
@@ -55,15 +55,16 @@ void pipe_call(vector<string> &input){
    
    int prev_pipe=-1;
    int j=0;
-  
+   vector<vector<string>> cmd_list;
+    vector<string> cmd;
    for(int i=0;i<c+1;i++){
-      vector<string> cmd;
+    
       vector<string>::iterator pipe_num;
        int curr_pipe[2];
       if(i!=c){
        pipe_num=find(input.begin(),input.end(),"|");
       cmd.assign(input.begin(),pipe_num);
-      
+      cmd_list.push_back(cmd);
       if(pipe(curr_pipe)==-1){
          perror("pipe");
          return;
@@ -71,6 +72,10 @@ void pipe_call(vector<string> &input){
    }
       else{
          cmd.assign(input.begin(),input.end());
+               cmd_list.push_back(cmd);
+
+               
+
       }
      if (find(built_in_cmds.begin(),built_in_cmds.end(),input[0])!=built_in_cmds.end()){
          check_cmds(input);
@@ -121,6 +126,22 @@ void pipe_call(vector<string> &input){
    int exitstats[j];
 for(int i=0;i<j;i++){
    waitpid(pids[i],&exitstats[i],0);
+   if(WIFEXITED(exitstats[i])){
+      if(WEXITSTATUS(exitstats[i])==1){
+         string recommended=return_suggested(cmd_list[i]);
+         cout<<recommended<<12<<flush;;
+         if(recommended!=cmd_list[i][0]|| recommended==""){
+            string rem_command;
+         for(int j=1;j<cmd_list[i].size();j++){
+            rem_command+=cmd_list[i][j];
+ 
+
+         }
+        uin="suggested: "+recommended+rem_command;}
+
+      }
+
+   }
 }
 
 
@@ -216,13 +237,20 @@ void executecmd(vector<string> &input){
 
             cout<<input[i]<<"  ";
          }*/
+        
          char** inargs=new char*[input.size()+1];
          for(int i=0;i<input.size();i++){
             inargs[i]=const_cast<char*>(input[i].c_str());
          }
          inargs[input.size()]=nullptr;
          execvp(inargs[0],inargs);
+         if(filesystem::is_directory(input[0])){
+         perror("Given path is a directory");
+         exit(2);
+        }
          perror("error executing the command");
+        
+     
          exit(1);
 
 
